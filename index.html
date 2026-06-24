@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla Full-Stack Clone</title>
+    <!-- Tailwind CSS for modern layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Smooth fullscreen snap scrolling */
+        .snap-container { 
+            scroll-snap-type: y mandatory; 
+            overflow-y: scroll; 
+            height: 100vh; 
+            -ms-overflow-style: none; 
+            scrollbar-width: none; 
+        }
+        .snap-container::-webkit-scrollbar { display: none; }
+        .snap-section { scroll-snap-align: start; scroll-snap-stop: always; }
+    </style>
+</head>
+<body class="bg-black text-gray-900 font-sans antialiased overflow-hidden">
+    
+    <!-- Top Fixed Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-8 py-4 bg-transparent">
+        <a href="/" class="z-50 text-white mix-blend-difference font-bold tracking-widest text-xl">TESLA</a>
+        <nav class="hidden lg:flex space-x-1 font-medium text-sm text-neutral-900 mix-blend-difference invert">
+            <a href="#" class="px-4 py-2 hover:bg-neutral-200/20 rounded transition-all">Model S</a>
+            <a href="#" class="px-4 py-2 hover:bg-neutral-200/20 rounded transition-all">Model 3</a>
+            <a href="#" class="px-4 py-2 hover:bg-neutral-200/20 rounded transition-all">Model X</a>
+            <a href="#" class="px-4 py-2 hover:bg-neutral-200/20 rounded transition-all">Model Y</a>
+        </nav>
+        <div class="hidden lg:flex space-x-1 font-medium text-sm text-neutral-900 mix-blend-difference invert">
+            <button id="auth-nav-btn" onclick="openAuthModal()" class="px-4 py-2 hover:bg-neutral-200/20 rounded transition-all">Account</button>
+            <button class="px-4 py-2 hover:bg-neutral-200/20 rounded transition-all">Menu</button>
+        </div>
+    </header>
+
+    <!-- Main Content Snapping Container -->
+    <main id="app-container" class="snap-container">
+        <!-- Section 1: Model Y -->
+        <section class="snap-section relative w-full h-screen bg-cover bg-center flex flex-col justify-between items-center pt-24 pb-16" style="background-image: url('https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&q=80&w=1920');">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-5xl font-semibold text-neutral-900 tracking-wide mb-2">Model Y</h1>
+                <p class="text-sm text-neutral-700 font-medium">From $31,490 after Federal Tax Credit</p>
+            </div>
+            <div class="w-full max-w-xl px-6 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="placeOrder('Model Y')" class="w-full sm:w-52 py-2.5 bg-neutral-900 text-white rounded font-medium text-sm hover:opacity-90 transition">Custom Order</button>
+                <button class="w-full sm:w-52 py-2.5 bg-neutral-100/70 backdrop-blur-md text-neutral-900 rounded font-medium text-sm hover:opacity-90 transition">Demo Drive</button>
+            </div>
+        </section>
+
+        <!-- Section 2: Model 3 -->
+        <section class="snap-section relative w-full h-screen bg-cover bg-center flex flex-col justify-between items-center pt-24 pb-16" style="background-image: url('https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&q=80&w=1920');">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-5xl font-semibold text-neutral-900 tracking-wide mb-2">Model 3</h1>
+                <p class="text-sm text-neutral-700 font-medium">Explore Inventory</p>
+            </div>
+            <div class="w-full max-w-xl px-6 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="placeOrder('Model 3')" class="w-full sm:w-52 py-2.5 bg-neutral-900 text-white rounded font-medium text-sm hover:opacity-90 transition">Custom Order</button>
+                <button class="w-full sm:w-52 py-2.5 bg-neutral-100/70 backdrop-blur-md text-neutral-900 rounded font-medium text-sm hover:opacity-90 transition">Demo Drive</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Model X -->
+        <section class="snap-section relative w-full h-screen bg-cover bg-center flex flex-col justify-between items-center pt-24 pb-16" style="background-image: url('https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&q=80&w=1920');">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-5xl font-semibold text-neutral-900 tracking-wide mb-2">Model X</h1>
+                <p class="text-sm text-neutral-700 font-medium">From $68,590</p>
+            </div>
+            <div class="w-full max-w-xl px-6 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="placeOrder('Model X')" class="w-full sm:w-52 py-2.5 bg-neutral-900 text-white rounded font-medium text-sm hover:opacity-90 transition">Custom Order</button>
+                <button class="w-full sm:w-52 py-2.5 bg-neutral-100/70 backdrop-blur-md text-neutral-900 rounded font-medium text-sm hover:opacity-90 transition">Demo Drive</button>
+            </div>
+        </section>
+
+        <!-- Section 4: Solar Panels & Footer -->
+        <section class="snap-section relative w-full h-screen bg-cover bg-center flex flex-col justify-between items-center pt-24 pb-6" style="background-image: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&q=80&w=1920');">
+            <div class="text-center px-4 text-white">
+                <h1 class="text-4xl md:text-5xl font-semibold tracking-wide mb-2">Solar Panels</h1>
+                <p class="text-sm text-neutral-200">Schedule a Virtual Consultation</p>
+            </div>
+            <div class="w-full flex flex-col items-center gap-10">
+                <div class="w-full max-w-xl px-6 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button onclick="placeOrder('Solar Panels')" class="w-full sm:w-52 py-2.5 bg-neutral-900 text-white rounded font-medium text-sm hover:opacity-90 transition">Order Now</button>
+                    <button class="w-full sm:w-52 py-2.5 bg-neutral-100/70 backdrop-blur-md text-neutral-900 rounded font-medium text-sm hover:opacity-90 transition">Learn More</button>
+                </div>
+                <footer class="text-xs font-medium text-white/80">Tesla © 2026</footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sign In Modal Menu Box -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-xl p-8 relative shadow-2xl">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-gray-500 text-2xl hover:text-black">&times;</button>
+            <h2 class="text-2xl font-semibold mb-6 text-center">Sign In</h2>
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Email</label>
+                    <input type="email" id="login-email" required class="w-full px-4 py-2 border rounded-md focus:outline-none" value="driver@tesla.com">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-gray-500 mb-1">Password</label>
+                    <input type="password" id="login-password" required class="w-full px-4 py-2 border rounded-md focus:outline-none" value="password123">
+                </div>
+                <button type="submit" class="w-full py-2.5 bg-neutral-900 text-white font-medium rounded-md hover:bg-neutral-800 transition">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Frontend Interactive Simulation Logic -->
+    <script>
+        function placeOrder(productName) {
+            alert(`🎉 Order Simulation Received: Successfully configured customized requirements for ${productName}!`);
+        }
+
+        function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); }
+        function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            
+            document.getElementById('auth-nav-btn').innerText = "Sign Out";
+            document.getElementById('auth-nav-btn').onclick = logoutUser;
+            closeAuthModal();
+            alert(`Welcome back, ${email}!`);
+        });
+
+        function logoutUser() {
+            document.getElementById('auth-nav-btn').innerText = "Account";
+            document.getElementById('auth-nav-btn').onclick = openAuthModal;
+            alert("Signed out safely.");
+        }
+    </script>
+</body>
+</html>
